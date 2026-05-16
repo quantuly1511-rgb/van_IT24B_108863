@@ -1,0 +1,196 @@
+<div class="animate-fade-in">
+    <% if (locals.success && success.length > 0) { %>
+        <div class="max-w-4xl mx-auto mb-8 bg-emerald-50 border-l-4 border-emerald-500 p-4 rounded-r-xl shadow-sm animate-fade-in">
+            <div class="flex items-center">
+                <svg class="h-5 w-5 text-emerald-500 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                <p class="text-emerald-700 text-sm font-bold"><%= success %></p>
+            </div>
+        </div>
+    <% } %>
+
+    <% if (locals.error && error.length > 0) { %>
+        <div class="max-w-4xl mx-auto mb-8 bg-red-50 border-l-4 border-red-500 p-4 rounded-r-xl shadow-sm animate-fade-in">
+            <div class="flex items-center">
+                <svg class="h-5 w-5 text-red-500 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+                <p class="text-red-700 text-sm font-bold"><%= error %></p>
+            </div>
+        </div>
+    <% } %>
+
+    <div class="flex flex-col md:flex-row justify-between items-center mb-12 gap-8">
+        <div class="w-full md:w-auto">
+            <h1 class="text-4xl font-bold font-['Outfit'] tracking-tight text-gray-800">Bộ Sưu Tập</h1>
+            <p class="text-gray-500 mt-2">Quản lý và sắp xếp các ghi chú của bạn.</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-4 w-full md:w-auto p-2 bg-white/40 backdrop-blur-xl rounded-3xl border border-white/60 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+            <form action="/notes" method="GET" id="searchForm" class="flex flex-col sm:flex-row items-center gap-2 w-full sm:w-auto">
+                <div class="relative group w-full sm:w-72">
+                    <input type="text" name="q" value="<%= locals.search || '' %>" placeholder="Tìm kiếm tài liệu..." 
+                           class="w-full pl-12 pr-4 py-3.5 rounded-2xl border-none focus:ring-2 focus:ring-sky-200 outline-none transition-all duration-300 bg-white/70 shadow-inner group-hover:bg-white placeholder-slate-400 font-medium text-slate-700">
+                    <svg class="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-slate-400 group-focus-within:text-sky-500 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </div>
+                <div class="flex items-center space-x-2 px-2">
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest hidden lg:block mr-2">Bảng màu:</span>
+                    <!-- All Colors (Clear) -->
+                    <label class="relative cursor-pointer group">
+                        <input type="radio" name="color" value="" onchange="document.getElementById('searchForm').submit()" class="peer sr-only" <%= !locals.selectedColor ? 'checked' : '' %>>
+                        <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center border-2 border-transparent peer-checked:border-slate-400 peer-checked:bg-white shadow-sm hover:scale-110 transition-all">
+                            <span class="w-4 h-4 rounded-full bg-gradient-to-br from-red-200 via-sky-200 to-emerald-200"></span>
+                        </div>
+                    </label>
+                    <!-- Sky -->
+                    <label class="relative cursor-pointer group">
+                        <input type="radio" name="color" value="sky" onchange="document.getElementById('searchForm').submit()" class="peer sr-only" <%= locals.selectedColor === 'sky' ? 'checked' : '' %>>
+                        <div class="w-8 h-8 rounded-full bg-sky-100 flex items-center justify-center border-2 border-transparent peer-checked:border-sky-500 shadow-sm hover:scale-110 transition-all">
+                            <span class="w-4 h-4 rounded-full bg-sky-500"></span>
+                        </div>
+                    </label>
+                    <!-- Blue -->
+                    <label class="relative cursor-pointer group">
+                        <input type="radio" name="color" value="blue" onchange="document.getElementById('searchForm').submit()" class="peer sr-only" <%= locals.selectedColor === 'blue' ? 'checked' : '' %>>
+                        <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center border-2 border-transparent peer-checked:border-blue-600 shadow-sm hover:scale-110 transition-all">
+                            <span class="w-4 h-4 rounded-full bg-blue-600"></span>
+                        </div>
+                    </label>
+                    <!-- Indigo -->
+                    <label class="relative cursor-pointer group">
+                        <input type="radio" name="color" value="indigo" onchange="document.getElementById('searchForm').submit()" class="peer sr-only" <%= locals.selectedColor === 'indigo' ? 'checked' : '' %>>
+                        <div class="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center border-2 border-transparent peer-checked:border-indigo-500 shadow-sm hover:scale-110 transition-all">
+                            <span class="w-4 h-4 rounded-full bg-indigo-500"></span>
+                        </div>
+                    </label>
+                    <!-- Emerald -->
+                    <label class="relative cursor-pointer group">
+                        <input type="radio" name="color" value="emerald" onchange="document.getElementById('searchForm').submit()" class="peer sr-only" <%= locals.selectedColor === 'emerald' ? 'checked' : '' %>>
+                        <div class="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center border-2 border-transparent peer-checked:border-emerald-500 shadow-sm hover:scale-110 transition-all">
+                            <span class="w-4 h-4 rounded-full bg-emerald-500"></span>
+                        </div>
+                    </label>
+                    <!-- Rose -->
+                    <label class="relative cursor-pointer group">
+                        <input type="radio" name="color" value="rose" onchange="document.getElementById('searchForm').submit()" class="peer sr-only" <%= locals.selectedColor === 'rose' ? 'checked' : '' %>>
+                        <div class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center border-2 border-transparent peer-checked:border-rose-500 shadow-sm hover:scale-110 transition-all">
+                            <span class="w-4 h-4 rounded-full bg-rose-500"></span>
+                        </div>
+                    </label>
+                </div>
+            </form>
+            
+            <a href="/notes/create" class="premium-button flex items-center justify-center space-x-2 w-full sm:w-auto group whitespace-nowrap">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 group-hover:rotate-90 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+                <span>Tạo Bản Đầy Đủ</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Nơi chứa các class Tailwind để CDN parse trước -->
+    <div class="hidden bg-sky-500/10 bg-sky-500/50 text-sky-600 bg-sky-100 shadow-sky-200 hover:text-sky-600 hover:bg-sky-50"></div>
+    <div class="hidden bg-blue-500/10 bg-blue-500/50 text-blue-600 bg-blue-100 shadow-blue-200 hover:text-blue-600 hover:bg-blue-50"></div>
+    <div class="hidden bg-indigo-500/10 bg-indigo-500/50 text-indigo-600 bg-indigo-100 shadow-indigo-200 hover:text-indigo-600 hover:bg-indigo-50"></div>
+    <div class="hidden bg-emerald-500/10 bg-emerald-500/50 text-emerald-600 bg-emerald-100 shadow-emerald-200 hover:text-emerald-600 hover:bg-emerald-50"></div>
+    <div class="hidden bg-rose-500/10 bg-rose-500/50 text-rose-600 bg-rose-100 shadow-rose-200 hover:text-rose-600 hover:bg-rose-50"></div>
+
+    <!-- Quick Note Bar -->
+    <div class="mb-12 animate-fade-in" style="animation-delay: 0.1s;">
+        <form action="/notes/create" method="POST" class="premium-card p-2 flex flex-col sm:flex-row items-center gap-2 group relative z-20">
+            <input type="hidden" name="color" value="sky">
+            <input type="hidden" name="category" value="Quick Note">
+            <input type="text" name="title" placeholder="Viết gì đó nhanh..." class="w-full px-6 py-4 rounded-xl border-none outline-none bg-transparent text-slate-700 placeholder-slate-400 text-lg font-medium transition-colors" required autocomplete="off">
+            <input type="hidden" name="content" value="(Không có nội dung chi tiết)">
+            <button type="submit" class="w-full sm:w-auto whitespace-nowrap bg-sky-100/80 hover:bg-sky-500 text-sky-600 hover:text-white px-8 py-4 rounded-xl font-bold transition-all duration-300 flex items-center justify-center gap-2 shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                Lưu Nhanh
+            </button>
+        </form>
+    </div>
+
+    <!-- Tags / Active Filter Display -->
+    <% if (locals.selectedCategory) { %>
+        <div class="mb-8 flex items-center animate-fade-in">
+            <span class="text-sm font-bold text-gray-500 mr-3">Đang lọc theo:</span>
+            <div class="bg-sky-100 text-sky-700 px-4 py-1.5 rounded-full flex items-center space-x-2 shadow-sm border border-sky-200">
+                <span class="font-bold text-xs uppercase tracking-wider"><%= selectedCategory %></span>
+                <a href="/notes?q=<%= locals.search %>&color=<%= locals.selectedColor %>" class="hover:text-red-500 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    <% } %>
+
+    <% if (notes.length === 0) { %>
+        <div class="glass-card rounded-3xl p-20 text-center animate-fade-in shadow-xl bg-white/40">
+            <div class="w-24 h-24 bg-sky-100 rounded-full flex items-center justify-center mx-auto mb-8 shadow-inner">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-sky-400 animate-float" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18 18.246 18.477 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-3">
+                <%= locals.search ? 'Không tìm thấy kết quả cho "' + search + '"' : 'Bộ sưu tập trống' %>
+            </h3>
+            <p class="text-gray-500 mb-10 max-w-sm mx-auto">
+                <%= locals.search ? 'Thử thay đổi từ khóa tìm kiếm hoặc xem toàn bộ ghi chú.' : 'Bạn chưa có ghi chú nào. Hãy bắt đầu lưu lại những điều tuyệt vời.' %>
+            </p>
+            <a href="/notes" class="text-sky-600 font-bold hover:text-sky-700 hover:underline transition-all">
+                <%= locals.search ? 'Xóa Tìm Kiếm' : 'Tạo ghi chú đầu tiên' %>
+            </a>
+        </div>
+    <% } else { %>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <% notes.forEach((note, index) => { %>
+                <div class="premium-card p-8 group relative flex flex-col justify-between overflow-hidden animate-fade-in" 
+                     style="animation-delay: <%= 0.2 + (index * 0.05) %>s;">
+                    
+                    <!-- Color Accent Bar on the Left -->
+                    <div class="absolute left-0 top-0 bottom-0 w-2 bg-gradient-to-b from-<%= note.color || 'sky' %>-400 to-blue-500 opacity-90 transition-all duration-500"></div>
+                    
+                    <div class="relative z-10 flex flex-col h-full pl-2">
+                        <!-- Card Header Section -->
+                        <div class="flex justify-between items-start mb-6">
+                            <a href="/notes?category=<%= note.category || 'Note' %>&q=<%= locals.search %>&color=<%= locals.selectedColor %>" 
+                               class="text-[10px] font-black uppercase tracking-[0.2em] text-<%= note.color || 'sky' %>-700 bg-<%= note.color || 'sky' %>-100/90 px-4 py-1.5 rounded-lg shadow-sm border border-white/50 hover:bg-<%= note.color || 'sky' %>-200 transition-colors backdrop-blur-md">
+                                <%= note.category || 'Note' %>
+                            </a>
+                            <div class="bg-white/70 backdrop-blur-md px-3 py-1 rounded-lg text-xs font-bold text-slate-400 shadow-sm border border-white/50">
+                                <%= new Date(note.createdAt).toLocaleDateString('vi-VN', {day:'2-digit', month:'2-digit', year:'numeric'}) %>
+                            </div>
+                        </div>
+
+                        <!-- Card Body Section -->
+                        <a href="/notes/edit/<%= note._id %>" class="block group cursor-pointer flex-grow">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-3 font-['Outfit'] tracking-tight group-hover:text-<%= note.color || 'sky' %>-600 transition-colors line-clamp-2">
+                                <%= note.title %>
+                            </h3>
+                            <p class="text-slate-600 leading-relaxed text-sm line-clamp-3 font-medium opacity-80 group-hover:opacity-100 transition-opacity">
+                                <%= note.content %>
+                            </p>
+                        </a>
+                        
+                        <!-- Card Footer Section -->
+                        <div class="mt-8 pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-[9px] font-black tracking-widest text-slate-400 uppercase">Mây Note Document</span>
+                            <div class="flex space-x-2">
+                                <a href="/notes/edit/<%= note._id %>" class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 hover:text-sky-600 hover:bg-sky-50 transition-colors shadow-sm border border-slate-100">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
+                                </a>
+                                <a href="/notes/delete/<%= note._id %>" onclick="return confirm('Xóa ghi chú này?')" class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 hover:text-red-500 hover:bg-red-50 transition-colors shadow-sm border border-slate-100">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    <% } %>
+</div>

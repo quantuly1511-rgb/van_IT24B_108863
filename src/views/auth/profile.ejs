@@ -1,0 +1,126 @@
+<div class="max-w-5xl mx-auto py-10 animate-fade-in relative z-10">
+    <!-- Header Area -->
+    <div class="mb-10 flex items-center justify-between">
+        <h1 class="text-3xl md:text-4xl font-black font-['Outfit'] tracking-tight text-slate-800 flex items-center gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-sky-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            Cấu Hình Hồ Sơ
+        </h1>
+        <a href="/notes" class="text-sm font-bold text-slate-400 hover:text-sky-600 flex items-center gap-2 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+            Trở lại làm việc
+        </a>
+    </div>
+
+    <% if (locals.success && success.length > 0) { %>
+        <div class="bg-emerald-50 border-l-4 border-emerald-500 p-4 mb-8 rounded-r-2xl shadow-sm animate-fade-in flex items-center">
+            <svg class="h-5 w-5 text-emerald-500 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+            <p class="text-emerald-700 text-sm font-bold"><%= success %></p>
+        </div>
+    <% } %>
+
+    <div class="flex flex-col md:flex-row gap-8">
+        
+        <!-- Left Sidebar: Identity Snapshot -->
+        <div class="md:w-1/3">
+            <div class="premium-card p-8 flex flex-col items-center text-center relative overflow-hidden group">
+                <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-br from-sky-400 to-indigo-500 opacity-90 transition-all duration-500 group-hover:h-36"></div>
+                <div class="absolute top-0 left-0 w-full h-32 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 mix-blend-overlay"></div>
+                
+                <div class="relative mt-8 z-10">
+                    <div class="w-32 h-32 rounded-full border-4 border-white shadow-xl overflow-hidden mb-4 bg-slate-100 flex justify-center items-center">
+                        <img id="avatarPreview" src="<%= user.avatar || 'https://ui-avatars.com/api/?name=' + (user.name || user.username) + '&background=random' %>" alt="Avatar" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                
+                <h2 class="text-2xl font-black font-['Outfit'] text-slate-800 mt-2"><%= user.name || user.username %></h2>
+                <div class="flex items-center justify-center gap-2 text-slate-400 mt-1 mb-6">
+                    <div class="w-2 h-2 rounded-full bg-emerald-400 border border-white"></div>
+                    <span class="text-xs font-bold uppercase tracking-widest">Đang Trực Tuyến</span>
+                </div>
+                
+                <p class="text-sm font-medium text-slate-500 px-4">
+                    Quản lý thông tin định danh của bạn để đảm bảo trải nghiệm lưu trữ luôn được cá nhân hóa tốt nhất.
+                </p>
+            </div>
+        </div>
+
+        <!-- Right Side: Forms and Details -->
+        <div class="md:w-2/3">
+            <div class="premium-card p-10 lg:p-12">
+                <form action="/auth/profile" method="POST" class="space-y-8">
+                    
+                    <div>
+                        <h3 class="text-xl font-bold font-['Outfit'] text-slate-800 mb-6 flex items-center gap-2 border-b border-slate-100 pb-4">
+                            Thông Tin Cơ Bản
+                        </h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="text-[10px] uppercase tracking-widest font-black text-slate-400 ml-1">Tên Nhận Diện (Username)</label>
+                                <input type="text" value="@<%= user.username %>" class="input-field !bg-slate-50 !text-slate-400 cursor-not-allowed" disabled>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="text-[10px] uppercase tracking-widest font-black text-slate-400 ml-1">Tên Hiển Thị Công Khai</label>
+                                <input type="text" name="name" value="<%= user.name %>" placeholder="Tên thường gọi của bạn" class="input-field" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-bold font-['Outfit'] text-slate-800 mb-6 pt-4 flex items-center gap-2 border-b border-slate-100 pb-4">
+                            Tài Khoản & Liên Kết
+                        </h3>
+                        
+                        <div class="space-y-6">
+                            <div class="space-y-2">
+                                <label class="text-[10px] uppercase tracking-widest font-black text-slate-400 ml-1">Thư Điện Tử (Gmail)</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                        <svg class="h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                                    </div>
+                                    <input type="email" name="email" value="<%= user.email %>" placeholder="email.chinh@gmail.com" class="input-field pl-12">
+                                </div>
+                            </div>
+
+                            <div class="space-y-2 border border-slate-200/60 bg-slate-50/50 p-6 rounded-2xl">
+                                <label class="text-[10px] uppercase tracking-widest font-black text-slate-400 ml-1 mb-2 block flex items-center gap-2">
+                                    Nguồn Ảnh Đại Diện (Avatar URL)
+                                    <span class="bg-sky-100 text-sky-600 px-2 py-0.5 rounded text-[8px]">HỖ TRỢ LIÊN KẾT NGOÀI</span>
+                                </label>
+                                <input type="url" id="avatarInput" name="avatar" value="<%= user.avatar %>" placeholder="https://imgur.com/my-avatar.jpg" class="input-field !bg-white" oninput="updatePreview(this.value)">
+                                <p class="text-[11px] text-slate-400 mt-3 font-medium">
+                                    Mẹo: Hãy copy địa chỉ hình ảnh (Copy Image Address) từ Facebook hoặc Google và dán vào đây.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-8 mt-8 border-t border-slate-100 flex justify-end">
+                        <button type="submit" class="premium-button flex items-center gap-2 px-8 shadow-sky-200 shadow-xl">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                            Lưu Cấu Hình Mới
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function updatePreview(url) {
+        const preview = document.getElementById('avatarPreview');
+        if (url && url.trim() !== '') {
+            preview.src = url;
+            preview.onerror = function() {
+                this.src = "https://ui-avatars.com/api/?name=<%= user.username %>&background=random";
+            };
+        } else {
+            preview.src = "https://ui-avatars.com/api/?name=<%= user.username %>&background=random";
+        }
+    }
+</script>

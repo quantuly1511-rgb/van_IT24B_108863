@@ -1,0 +1,61 @@
+<div class="min-h-[80vh] flex items-center justify-center py-10 animate-fade-in">
+    <div class="premium-card w-full max-w-5xl flex flex-col md:flex-row-reverse overflow-hidden border border-white/50 shadow-2xl">
+        <!-- Left Side: Branding (Reversed for visual variation) -->
+        <div class="md:w-1/2 bg-gradient-to-br from-indigo-500 to-sky-400 p-12 text-white relative overflow-hidden flex flex-col justify-center min-h-[300px]">
+            <!-- Decorative Blobs -->
+            <div class="absolute -top-10 -right-10 w-48 h-48 bg-white/20 rounded-full blur-2xl animate-float"></div>
+            <div class="absolute bottom-10 -left-10 w-40 h-40 bg-sky-300/30 rounded-full blur-3xl animate-float-slow"></div>
+            
+            <div class="relative z-10 text-right">
+                <div class="w-16 h-16 bg-white text-indigo-500 rounded-2xl flex items-center justify-center text-3xl font-black font-['Outfit'] shadow-lg mb-8 ml-auto">
+                    M
+                </div>
+                <h1 class="text-4xl lg:text-5xl font-black font-['Outfit'] tracking-tight mb-4 drop-shadow-md">Khởi đầu kỷ nguyên ghi chú.</h1>
+                <p class="text-indigo-50 font-medium text-lg leading-relaxed opacity-90">
+                    Chỉ mất vài giây để tham gia cộng đồng Mây Note. Giao diện mượt mà, lưu trữ an toàn, trải nghiệm trên cả tuyệt vời.
+                </p>
+            </div>
+        </div>
+
+        <!-- Right Side: Form -->
+        <div class="md:w-1/2 bg-white/90 backdrop-blur-3xl p-10 lg:p-16 flex flex-col justify-center relative">
+            <h2 class="text-3xl font-bold text-slate-800 mb-2 font-['Outfit'] tracking-tight">Tạo tài khoản mới</h2>
+            <p class="text-slate-500 mb-8 font-medium">Bạn sắp sở hữu một kho lưu trữ thông minh độc quyền.</p>
+
+            <% if (locals.error && error.length > 0) { %>
+                <div class="bg-red-50 border-l-4 border-red-500 p-4 mb-8 rounded-r-xl shadow-sm">
+                    <div class="flex items-center">
+                        <svg class="h-5 w-5 text-red-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                        <p class="text-red-700 text-sm font-bold"><%= error %></p>
+                    </div>
+                </div>
+            <% } %>
+
+            <form action="/auth/register" method="POST" class="space-y-6">
+                <div>
+                    <label class="block text-xs font-black text-slate-400 uppercase tracking-widest mb-2 ml-1">Tên đăng nhập mong muốn</label>
+                    <input name="username" placeholder="Ví dụ: mynotes_2026" class="input-field !bg-white/50 focus:!bg-white" required autocomplete="username">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-black text-slate-400 uppercase tracking-widest mb-2 ml-1">Mật khẩu bảo mật</label>
+                    <input name="password" type="password" placeholder="••••••••" class="input-field !bg-white/50 focus:!bg-white" required autocomplete="new-password">
+                </div>
+
+                <div class="pt-4">
+                    <button class="premium-button w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-indigo-500 to-sky-500 border-none">
+                        <span>Đăng Ký Ngay</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                    </button>
+                </div>
+            </form>
+
+            <div class="mt-8 text-center border-t border-slate-100 pt-6">
+                <p class="text-slate-500 text-sm font-medium">
+                    Đã có tài khoản Mây Note? 
+                    <a href="/auth/login" class="text-indigo-600 font-bold hover:text-indigo-700 transition-colors underline decoration-2 underline-offset-4">Đăng nhập</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

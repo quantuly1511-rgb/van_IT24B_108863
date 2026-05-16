@@ -1,0 +1,62 @@
+[
+  {
+    "_id": "modlqw0h1bjhh6evd93",
+    "username": "vân",
+    "password": "$2b$10$OCGf9ywuc4uSzPSkfWNITunlDR74c4gRtIv/M8Tdr4Rm5bQbMeKwC"
+  },
+  {
+    "_id": "modlt3i2aggc58ml5s",
+    "username": "vân",
+    "password": "$2b$10$YKCfHsFtQb/BcuAsx3FeAeWXN.4vNQ51.bN79c1o6Tzs9.ZaMvBfe"
+  },
+  {
+    "_id": "modlthlo4cenwca5o5a",
+    "username": "may",
+    "password": "$2b$10$Z.BFEdcL8KenK2P3YcLGze8VoV7ewHBap.UCOM0n6kcD2ok5giPqS",
+    "name": "Mây",
+    "email": "quantuly1511@gmail.com",
+    "avatar": ""
+  },
+  {
+    "_id": "modmar4mugqhq002y1",
+    "username": "may",
+    "password": "$2b$10$AOsiLFFxdGybBD8PirQvpOwGIGYN6rKZfC8k/ogWfvL0VJudo/91u"
+  },
+  {
+    "_id": "modmf581voymameolx",
+    "username": "may",
+    "password": "$2b$10$JQkKkizxyuRyVnj6IzR.gumRjdvrpNptu5Hqu/TbJukBMPVqdyMwu"
+  },
+  {
+    "_id": "modmnutp5lxwtbhwmij",
+    "username": "Phi Vân",
+    "password": "$2b$10$APOo/cMFBu3W5fyuUXsWhO3Q5hkgAU80/b/jl0EHWnFxIkp4an1qy",
+    "name": "Phi Vân",
+    "email": "",
+    "avatar": ""
+  },
+  {
+    "_id": "moxolawxll6sb3dw69",
+    "username": "may",
+    "password": "$2b$10$siYvhpC3mBoCEgHtu/YUvOCnIVs03OGV0iSROdEZ2ykzZp.d22qn.",
+    "name": "may",
+    "email": "",
+    "avatar": ""
+  },
+  {
+    "_id": "moxom1u7yjkktnuflf8",
+    "username": "may",
+    "password": "$2b$10$.mrerfX6qjxMCMAufoiZS.0U0YQBWcT/mFdJCu1ewOOGD3kT7e0Y.",
+    "name": "may",
+    "email": "",
+    "avatar": ""
+  },
+  {
+    "_id": "moxomwgehvlvlehs9kw",
+    "username": "phivan",
+    "password": "$2b$10$/WJORHLWmqi9Jj51t7NybOQofWXfSCXCBYjGNV9a4YYoJYmrDWkjC",
+    "name": "phivan",
+    "email": "",
+    "avatar": "https://theselfishmeme.co.uk/meme-mo-phat"
+  }
+]
